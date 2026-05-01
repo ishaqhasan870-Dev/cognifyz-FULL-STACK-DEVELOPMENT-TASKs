@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= pageTitle %></title>
+  <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="hero-band">
+      <div>
+        <p class="eyebrow">Cognifyz Full Stack Development</p>
+        <h1>Level 2 Task 3</h1>
+        <p>Responsive intern profile workspace with polished styling, validation, and saved submissions.</p>
+      </div>
+      <div class="hero-badge">
+        <span>Responsive</span>
+        <strong>Bootstrap UI</strong>
+      </div>
+    </section>
+
+    <section class="stats-grid" aria-label="Task summary">
+      <% taskStats.forEach((stat) => { %>
+        <article class="stat-tile">
+          <span><%= stat.label %></span>
+          <strong><%= stat.value %></strong>
+        </article>
+      <% }) %>
+    </section>
+
+    <div class="row g-4 align-items-start">
+      <section class="col-lg-8">
+        <div class="panel form-panel">
+          <div class="section-heading">
+            <p class="eyebrow">Profile Form</p>
+            <h2>Intern Details</h2>
+          </div>
+
+          <% if (Object.keys(errors).length > 0) { %>
+            <div class="error-summary" role="alert">
+              Please fix the highlighted fields before submitting.
+            </div>
+          <% } %>
+
+          <form action="/submit" method="POST" class="task-form" id="internForm" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="fullName" class="form-label">Full name</label>
+                <input class="form-control" type="text" id="fullName" name="fullName" placeholder="Enter your name" value="<%= form.fullName %>" required>
+                <span class="field-error" id="fullNameError"><%= errors.fullName || "" %></span>
+              </div>
+
+              <div class="col-md-6">
+                <label for="email" class="form-label">Email address</label>
+                <input class="form-control" type="email" id="email" name="email" placeholder="you@example.com" value="<%= form.email %>" required>
+                <span class="field-error" id="emailError"><%= errors.email || "" %></span>
+              </div>
+
+              <div class="col-md-6">
+                <label for="phone" class="form-label">Phone number</label>
+                <input class="form-control" type="tel" id="phone" name="phone" placeholder="+91 98765 43210" value="<%= form.phone %>" required>
+                <span class="field-error" id="phoneError"><%= errors.phone || "" %></span>
+              </div>
+
+              <div class="col-md-6">
+                <label for="track" class="form-label">Development track</label>
+                <select class="form-select" id="track" name="track" required>
+                  <option value="">Choose a track</option>
+                  <% tracks.forEach((track) => { %>
+                    <option value="<%= track %>" <%= form.track === track ? "selected" : "" %>><%= track %></option>
+                  <% }) %>
+                </select>
+                <span class="field-error" id="trackError"><%= errors.track || "" %></span>
+              </div>
+            </div>
+
+            <fieldset class="choice-set">
+              <legend>Experience level</legend>
+              <div class="choice-grid">
+                <% ["Beginner", "Intermediate", "Advanced"].forEach((level) => { %>
+                  <label class="choice">
+                    <input type="radio" name="experience" value="<%= level %>" <%= form.experience === level ? "checked" : "" %>>
+                    <span><%= level %></span>
+                  </label>
+                <% }) %>
+              </div>
+              <span class="field-error" id="experienceError"><%= errors.experience || "" %></span>
+            </fieldset>
+
+            <fieldset class="choice-set">
+              <legend>Skills</legend>
+              <div class="choice-grid">
+                <% skillOptions.forEach((skill) => { %>
+                  <label class="choice">
+                    <input type="checkbox" name="skills" value="<%= skill %>" <%= form.skills.includes(skill) ? "checked" : "" %>>
+                    <span><%= skill %></span>
+                  </label>
+                <% }) %>
+              </div>
+              <span class="field-error" id="skillsError"><%= errors.skills || "" %></span>
+            </fieldset>
+
+            <div>
+              <label for="message" class="form-label">Project goal</label>
+              <textarea class="form-control" id="message" name="message" rows="5" placeholder="Describe what you want to build" required><%= form.message %></textarea>
+              <div class="char-row">
+                <span class="field-error" id="messageError"><%= errors.message || "" %></span>
+                <small><span id="messageCount">0</span>/15 minimum</small>
+              </div>
+            </div>
+
+            <label class="availability">
+              <input type="checkbox" id="availability" name="availability" <%= form.availability === "on" ? "checked" : "" %>>
+              <span>I am available to continue this internship task series.</span>
+            </label>
+            <span class="field-error" id="availabilityError"><%= errors.availability || "" %></span>
+
+            <button class="btn btn-success submit-button" type="submit">Submit Form</button>
+          </form>
+        </div>
+      </section>
+
+      <aside class="col-lg-4">
+        <section class="panel timeline-panel">
+          <div class="section-heading">
+            <p class="eyebrow">Progress</p>
+            <h2>Task Path</h2>
+          </div>
+          <ol class="task-path">
+            <li><span>Task 1</span><strong>Server rendering</strong></li>
+            <li><span>Task 2</span><strong>Validation</strong></li>
+            <li class="active"><span>Task 3</span><strong>Responsive design</strong></li>
+          </ol>
+        </section>
+
+        <section class="panel submissions-panel">
+          <div class="section-heading">
+            <p class="eyebrow">Temporary Storage</p>
+            <h2>Recent Submissions</h2>
+          </div>
+          <% if (submissions.length > 0) { %>
+            <div class="submission-list">
+              <% submissions.slice(0, 4).forEach((item) => { %>
+                <article class="submission-card">
+                  <strong><%= item.fullName %></strong>
+                  <span><%= item.track %></span>
+                  <small><%= item.submittedAt %></small>
+                </article>
+              <% }) %>
+            </div>
+          <% } else { %>
+            <p class="empty-state">No saved submissions yet.</p>
+          <% } %>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const form = document.querySelector("#internForm");
+    const message = document.querySelector("#message");
+    const messageCount = document.querySelector("#messageCount");
+    const fields = {
+      fullName: document.querySelector("#fullName"),
+      email: document.querySelector("#email"),
+      phone: document.querySelector("#phone"),
+      track: document.querySelector("#track"),
+      message,
+      availability: document.querySelector("#availability"),
+    };
+
+    function setError(name, text) {
+      const target = document.querySelector(`#${name}Error`);
+      if (target) {
+        target.textContent = text;
+      }
+    }
+
+    function selectedSkills() {
+      return [...document.querySelectorAll("input[name='skills']:checked")].map((item) => item.value);
+    }
+
+    function selectedExperience() {
+      return document.querySelector("input[name='experience']:checked");
+    }
+
+    function updateMessageCount() {
+      const length = message.value.trim().length;
+      messageCount.textContent = length;
+      messageCount.style.color = length >= 15 ? "#1f7a4d" : "#b42318";
+    }
+
+    function validateClientForm() {
+      let valid = true;
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const phonePattern = /^[0-9+\-\s()]{7,15}$/;
+
+      setError("fullName", "");
+      setError("email", "");
+      setError("phone", "");
+      setError("track", "");
+      setError("experience", "");
+      setError("skills", "");
+      setError("message", "");
+      setError("availability", "");
+
+      if (fields.fullName.value.trim().length < 3) {
+        setError("fullName", "Enter at least 3 characters.");
+        valid = false;
+      }
+
+      if (!emailPattern.test(fields.email.value.trim())) {
+        setError("email", "Enter a valid email address.");
+        valid = false;
+      }
+
+      if (!phonePattern.test(fields.phone.value.trim())) {
+        setError("phone", "Enter a valid phone number.");
+        valid = false;
+      }
+
+      if (!fields.track.value) {
+        setError("track", "Choose a development track.");
+        valid = false;
+      }
+
+      if (!selectedExperience()) {
+        setError("experience", "Select your experience level.");
+        valid = false;
+      }
+
+      if (selectedSkills().length < 2) {
+        setError("skills", "Choose at least two skills.");
+        valid = false;
+      }
+
+      if (fields.message.value.trim().length < 15) {
+        setError("message", "Describe your project goal in at least 15 characters.");
+        valid = false;
+      }
+
+      if (!fields.availability.checked) {
+        setError("availability", "Confirm your availability.");
+        valid = false;
+      }
+
+      return valid;
+    }
+
+    message.addEventListener("input", updateMessageCount);
+    form.addEventListener("submit", (event) => {
+      if (!validateClientForm()) {
+        event.preventDefault();
+      }
+    });
+    updateMessageCount();
+  </script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= pageTitle %></title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="intro">
+      <p class="eyebrow">Cognifyz Full Stack Development</p>
+      <h1>Level 1 Task 2</h1>
+      <p>Complete the intern profile form and save a validated submission on the server.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Intern Profile</h2>
+
+      <% if (Object.keys(errors).length > 0) { %>
+        <div class="error-summary" role="alert" style="border-left: 4px solid #b42318;">
+          Please fix the highlighted fields before submitting.
+        </div>
+      <% } %>
+
+      <form action="/submit" method="POST" class="task-form" id="internForm" novalidate>
+        <label for="fullName">Full name</label>
+        <input type="text" id="fullName" name="fullName" placeholder="Enter your name" value="<%= form.fullName %>" required>
+        <span class="field-error" id="fullNameError"><%= errors.fullName || "" %></span>
+
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" value="<%= form.email %>" required>
+        <span class="field-error" id="emailError"><%= errors.email || "" %></span>
+
+        <label for="phone">Phone number</label>
+        <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" value="<%= form.phone %>" required>
+        <span class="field-error" id="phoneError"><%= errors.phone || "" %></span>
+
+        <label for="track">Development track</label>
+        <select id="track" name="track" required>
+          <option value="">Choose a track</option>
+          <% tracks.forEach((track) => { %>
+            <option value="<%= track %>" <%= form.track === track ? "selected" : "" %>><%= track %></option>
+          <% }) %>
+        </select>
+        <span class="field-error" id="trackError"><%= errors.track || "" %></span>
+
+        <fieldset style="padding: 16px; border: 1px solid #d9e1ea; border-radius: 6px;">
+          <legend>Experience level</legend>
+          <div class="choice-grid">
+            <% ["Beginner", "Intermediate", "Advanced"].forEach((level) => { %>
+              <label class="choice">
+                <input type="radio" name="experience" value="<%= level %>" <%= form.experience === level ? "checked" : "" %>>
+                <span><%= level %></span>
+              </label>
+            <% }) %>
+          </div>
+          <span class="field-error" id="experienceError"><%= errors.experience || "" %></span>
+        </fieldset>
+
+        <fieldset style="padding: 16px; border: 1px solid #d9e1ea; border-radius: 6px;">
+          <legend>Skills</legend>
+          <div class="choice-grid">
+            <% skillOptions.forEach((skill) => { %>
+              <label class="choice">
+                <input type="checkbox" name="skills" value="<%= skill %>" <%= form.skills.includes(skill) ? "checked" : "" %>>
+                <span><%= skill %></span>
+              </label>
+            <% }) %>
+          </div>
+          <span class="field-error" id="skillsError"><%= errors.skills || "" %></span>
+        </fieldset>
+
+        <label for="message">Project goal</label>
+        <textarea id="message" name="message" rows="5" placeholder="Describe what you want to build" required><%= form.message %></textarea>
+        <div class="char-row">
+          <span class="field-error" id="messageError"><%= errors.message || "" %></span>
+          <small><span id="messageCount">0</span>/15 minimum</small>
+        </div>
+
+        <label class="availability">
+          <input type="checkbox" id="availability" name="availability" <%= form.availability === "on" ? "checked" : "" %>>
+          <span>I am available to continue this internship task series.</span>
+        </label>
+        <span class="field-error" id="availabilityError"><%= errors.availability || "" %></span>
+
+        <button type="submit">Submit Form</button>
+      </form>
+    </section>
+
+    <% if (submissions.length > 0) { %>
+      <section class="panel">
+        <h2>Recent Submissions</h2>
+        <div class="submission-list">
+          <% submissions.slice(0, 3).forEach((item) => { %>
+            <article class="submission-card">
+              <strong><%= item.fullName %></strong>
+              <span><%= item.email %> | <%= item.track %></span>
+              <small><%= item.submittedAt %></small>
+            </article>
+          <% }) %>
+        </div>
+      </section>
+    <% } %>
+  </main>
+  <script>
+    const form = document.querySelector("#internForm");
+    const message = document.querySelector("#message");
+    const messageCount = document.querySelector("#messageCount");
+    const fields = {
+      fullName: document.querySelector("#fullName"),
+      email: document.querySelector("#email"),
+      phone: document.querySelector("#phone"),
+      track: document.querySelector("#track"),
+      message,
+      availability: document.querySelector("#availability"),
+    };
+
+    function setError(name, text) {
+      const target = document.querySelector(`#${name}Error`);
+      if (target) {
+        target.textContent = text;
+      }
+    }
+
+    function selectedSkills() {
+      return [...document.querySelectorAll("input[name='skills']:checked")].map((item) => item.value);
+    }
+
+    function selectedExperience() {
+      return document.querySelector("input[name='experience']:checked");
+    }
+
+    function updateMessageCount() {
+      messageCount.textContent = message.value.trim().length;
+      messageCount.style.color = message.value.trim().length >= 15 ? "#13715b" : "#b42318";
+    }
+
+    function validateClientForm() {
+      let valid = true;
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const phonePattern = /^[0-9+\-\s()]{7,15}$/;
+
+      setError("fullName", "");
+      setError("email", "");
+      setError("phone", "");
+      setError("track", "");
+      setError("experience", "");
+      setError("skills", "");
+      setError("message", "");
+      setError("availability", "");
+
+      if (fields.fullName.value.trim().length < 3) {
+        setError("fullName", "Enter at least 3 characters.");
+        valid = false;
+      }
+
+      if (!emailPattern.test(fields.email.value.trim())) {
+        setError("email", "Enter a valid email address.");
+        valid = false;
+      }
+
+      if (!phonePattern.test(fields.phone.value.trim())) {
+        setError("phone", "Enter a valid phone number.");
+        valid = false;
+      }
+
+      if (!fields.track.value) {
+        setError("track", "Choose a development track.");
+        valid = false;
+      }
+
+      if (!selectedExperience()) {
+        setError("experience", "Select your experience level.");
+        valid = false;
+      }
+
+      if (selectedSkills().length < 2) {
+        setError("skills", "Choose at least two skills.");
+        valid = false;
+      }
+
+      if (fields.message.value.trim().length < 15) {
+        setError("message", "Describe your project goal in at least 15 characters.");
+        valid = false;
+      }
+
+      if (!fields.availability.checked) {
+        setError("availability", "Confirm your availability.");
+        valid = false;
+      }
+
+      return valid;
+    }
+
+    message.addEventListener("input", updateMessageCount);
+    form.addEventListener("submit", (event) => {
+      if (!validateClientForm()) {
+        event.preventDefault();
+      }
+    });
+    updateMessageCount();
+  </script>
+</body>
+</html>

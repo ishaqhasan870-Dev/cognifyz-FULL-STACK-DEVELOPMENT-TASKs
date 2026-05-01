@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "nextSubmissionId": 3,
+    "nextUserId": 2
+  },
+  "users": [
+    {
+      "id": 1,
+      "name": "SYED MOHAMMED ISHAQ HASAN",
+      "email": "ishaqhasan870@gmail.com",
+      "passwordHash": "2aabb03d509d4a7f7af9e05fb43f07f0:ed75fdcaa73a11d8cb06c68bc322ff43023f9079bab0c4efe4f8218324b38bd410bf9ee8e56a91e784afbc2b1f928727763ae215e3d6a9aaad1c90c2500fe4f3",
+      "createdAt": "30/4/2026, 10:42:55 pm"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "e1367adf2099a16663ef9b1e226edc6a99b8672e552c966c07fd35f86fcd56b0",
+      "userId": 1,
+      "expiresAt": 1777583575739
+    }
+  ],
+  "submissions": [
+    {
+      "id": 2,
+      "fullName": "Syed Mohammed Ishaq Hasan",
+      "email": "ishaqhasan870@gmail.com",
+      "phone": "Not provided",
+      "track": "Full Stack Development",
+      "experience": "API Entry",
+      "skills": [
+        "API",
+        "Fetch"
+      ],
+      "status": "Completed",
+      "message": "Integrate a database and\nimplement user authentication for secure\ndata handling.",
+      "createdBy": 1,
+      "submittedAt": "30/4/2026, 10:43:35 pm"
+    },
+    {
+      "id": 1,
+      "fullName": "ishaq Hasan",
+      "email": "ishaqhasan870@gmail.com",
+      "phone": "+917013948114",
+      "track": "Full Stack Development",
+      "experience": "Advanced",
+      "skills": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Node.js"
+      ],
+      "status": "Pending",
+      "message": "Integrate a database and\r\nimplement user authentication for secure\r\ndata handling.",
+      "submittedAt": "30/4/2026, 10:42:14 pm"
+    }
+  ]
+}

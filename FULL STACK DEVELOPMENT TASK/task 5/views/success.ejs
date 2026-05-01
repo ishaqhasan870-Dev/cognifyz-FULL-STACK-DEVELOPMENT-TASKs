@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= pageTitle %></title>
+  <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="hero-band">
+      <div>
+      <p class="eyebrow">Server Response</p>
+      <h1>Submission Received</h1>
+      <p>The Express server handled the form submission and EJS rendered this HTML dynamically.</p>
+      </div>
+    </section>
+
+    <section class="panel confirmation">
+      <h2>Submitted Details</h2>
+      <dl>
+        <div>
+          <dt>Name</dt>
+          <dd><%= submission.fullName %></dd>
+        </div>
+        <div>
+          <dt>Email</dt>
+          <dd><%= submission.email %></dd>
+        </div>
+        <div>
+          <dt>Track</dt>
+          <dd><%= submission.track %></dd>
+        </div>
+        <div>
+          <dt>Phone</dt>
+          <dd><%= submission.phone %></dd>
+        </div>
+        <div>
+          <dt>Experience</dt>
+          <dd><%= submission.experience %></dd>
+        </div>
+        <div>
+          <dt>Skills</dt>
+          <dd><%= submission.skills.join(", ") %></dd>
+        </div>
+        <div>
+          <dt>Goal</dt>
+          <dd><%= submission.message %></dd>
+        </div>
+        <div>
+          <dt>Submitted</dt>
+          <dd><%= submission.submittedAt %></dd>
+        </div>
+      </dl>
+      <a class="button-link" href="/">Submit another response</a>
+    </section>
+  </main>
+  <script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

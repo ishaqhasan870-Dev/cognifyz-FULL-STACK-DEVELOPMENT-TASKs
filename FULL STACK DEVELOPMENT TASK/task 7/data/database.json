@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "nextSubmissionId": 1,
+    "nextUserId": 2
+  },
+  "users": [
+    {
+      "id": 1,
+      "name": "SYED MOHAMMED ISHAQ HASAN",
+      "email": "ishaqhasan870@gmail.com",
+      "passwordHash": "d86c158106f373333e28934f9a14dccc:112f209c84a162cbf40c7ab2631d79b6ebd7f0f9936b1ec998c14965126140adadc848a3b87e07ef9977512cd7c4bc0b37d9019a87b214487e84fcf751d8e20c",
+      "createdAt": "30/4/2026, 10:48:12 pm"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "722c05ecc678b78c08379e5cdc79c31de300af2f6d995fa49e2982d59bd02686",
+      "userId": 1,
+      "expiresAt": 1777583892648,
+      "oauthState": "",
+      "oauthProvider": "Demo Provider",
+      "oauthConnectedAt": "30/4/2026, 10:48:18 pm"
+    }
+  ],
+  "submissions": []
+}
